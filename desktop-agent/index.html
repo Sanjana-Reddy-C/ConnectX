@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'" />
+    <title>ConnectX Desktop Helper</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; padding: 26px; font: 14px system-ui, sans-serif; color: #e2e8f0; background: #0f172a; }
+      h1 { margin: 0 0 8px; font-size: 22px; }
+      p { line-height: 1.5; color: #94a3b8; margin: 0 0 16px; }
+      label { display: block; margin: 12px 0 6px; font-weight: 600; }
+      input { width: 100%; padding: 11px; border-radius: 7px; border: 1px solid #334155; background: #1e293b; color: white; }
+      .buttons { display: flex; gap: 8px; margin-top: 16px; }
+      button { border: none; border-radius: 8px; padding: 11px 13px; background: #0891b2; color: white; font-weight: 600; cursor: pointer; }
+      button.secondary { background: #475569; }
+      button.danger { background: #e11d48; }
+      #status { background: #1e293b; margin-top: 18px; padding: 12px; border-radius: 8px; min-height: 62px; border-left: 4px solid #64748b; }
+      #status.active { border-left-color: #f43f5e; color: #fecdd3; }
+      #status.paired { border-left-color: #22c55e; }
+      #status.error { border-left-color: #fb923c; }
+      small { display: block; margin-top: 12px; color: #94a3b8; }
+    </style>
+  </head>
+  <body>
+    <h1>ConnectX Desktop Helper</h1>
+    <p>Run this on the laptop being shared. Pairing does not grant control until you approve the request in both ConnectX and this helper.</p>
+    <form id="pair">
+      <label for="server">ConnectX website URL</label>
+      <input id="server" value="http://localhost:3000" required spellcheck="false" />
+      <label for="code">12-character pairing code</label>
+      <input id="code" required maxlength="12" autocapitalize="characters" spellcheck="false" />
+      <div class="buttons">
+        <button type="submit">Pair helper</button>
+        <button type="button" id="disconnect" class="secondary">Disconnect</button>
+        <button type="button" id="stop" class="danger">Stop control</button>
+      </div>
+    </form>
+    <div id="status" role="status">Not connected</div>
+    <small>Emergency shortcut: Ctrl + Alt + Shift + X. Share your entire primary screen, not a window or tab.</small>
+    <script>
+      const status = document.getElementById('status');
+      function show(message, state = '') { status.textContent = message; status.className = state; }
+      window.connectxHelper.onStatus(({ message, state }) => show(message, state));
+      document.getElementById('pair').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        try { await window.connectxHelper.connect(document.getElementById('server').value, document.getElementById('code').value); }
+        catch (error) { show(error.message, 'error'); }
+      });
+      document.getElementById('disconnect').addEventListener('click', () => window.connectxHelper.disconnect());
+      document.getElementById('stop').addEventListener('click', () => window.connectxHelper.stop());
+    </script>
+  </body>
+</html>

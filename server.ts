@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import express from 'express';
 import http from 'http';
 import path from 'path';
@@ -10,6 +11,7 @@ import * as workspaceController from './server/src/controllers/workspaceControll
 import * as messageController from './server/src/controllers/messageController.js';
 import * as callController from './server/src/controllers/callController.js';
 import { setupSocketSignaling } from './server/src/sockets/signaling.js';
+import { setupRemoteControl } from './server/src/sockets/remoteControl.js';
 
 async function startServer() {
   const app = express();
@@ -26,6 +28,7 @@ async function startServer() {
   });
 
   setupSocketSignaling(io);
+  setupRemoteControl(io);
 
   app.use(express.json());
 

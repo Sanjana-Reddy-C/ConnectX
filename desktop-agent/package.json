@@ -1,0 +1,17 @@
+{
+  "name": "connectx-desktop-helper",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Consent-based desktop control helper for ConnectX",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "@jitsi/robotjs": "^0.6.24",
+    "socket.io-client": "^4.8.3"
+  },
+  "devDependencies": {
+    "electron": "^45.4.1"
+  }
+}

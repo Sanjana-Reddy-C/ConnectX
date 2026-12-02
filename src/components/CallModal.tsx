@@ -12,6 +12,7 @@ import {
 } from '../services/webrtc.js';
 
 import { api } from '../services/api.js';
+import { RemoteControlPanel, RemoteControlSurface, useRemoteControl } from './RemoteControl.js';
 
 import {
   Mic,
@@ -96,6 +97,8 @@ export const CallModal: React.FC<
 
   const screenVideoRef =
     useRef<HTMLVideoElement>(null);
+
+  const remoteControl = useRemoteControl(socket, roomId, screenShareStream);
 
   const handleCopyCallLink = () => {
     const origin =
@@ -277,6 +280,9 @@ useEffect(() => {
       setParticipants([
         ...updatedParticipants,
       ]);
+
+      // New participants may join after screen sharing has already started.
+      socket.emit('remote-control:list-shares', roomId);
     };
 
   rtcManager.onConnectionStateChange =
@@ -739,15 +745,19 @@ useEffect(() => {
               ) : (
                 participants.map(
                   (peer) => (
-                    <RemoteVideoTile
-                      key={
-                        peer.socketId
-                      }
-                      participant={
-                        peer
-                      }
-                      compact
-                    />
+                    <RemoteControlSurface
+                      key={peer.socketId}
+                      socket={socket}
+                      ownerSocketId={peer.socketId}
+                      isSharing={!!peer.isScreenSharing}
+                      control={remoteControl}
+                    >
+                      <RemoteVideoTile
+                        participant={peer}
+                        forceShowVideo={remoteControl.sharedScreens.has(peer.socketId)}
+                        compact
+                      />
+                    </RemoteControlSurface>
                   )
                 )
               )}
@@ -794,14 +804,18 @@ useEffect(() => {
             {/* REMOTE PARTICIPANTS */}
             {participants.map(
               (peer) => (
-                <RemoteVideoTile
-                  key={
-                    peer.socketId
-                  }
-                  participant={
-                    peer
-                  }
-                />
+                <RemoteControlSurface
+                  key={peer.socketId}
+                  socket={socket}
+                  ownerSocketId={peer.socketId}
+                  isSharing={!!peer.isScreenSharing}
+                  control={remoteControl}
+                >
+                  <RemoteVideoTile
+                    participant={peer}
+                    forceShowVideo={remoteControl.sharedScreens.has(peer.socketId)}
+                  />
+                </RemoteControlSurface>
               )
             )}
           </div>
@@ -917,6 +931,8 @@ useEffect(() => {
           <ScreenShare className="w-5 h-5" />
         </button>
 
+        <RemoteControlPanel control={remoteControl} />
+
         {/* LEAVE */}
         <button
           onClick={
@@ -1027,9 +1043,11 @@ const LocalVideoTile: React.FC<{
 const RemoteVideoTile: React.FC<{
   participant: RemoteParticipant;
   compact?: boolean;
+  forceShowVideo?: boolean;
 }> = ({
   participant,
   compact = false,
+  forceShowVideo = false,
 }) => {
   const videoRef =
     useRef<HTMLVideoElement>(null);
@@ -1315,8 +1333,7 @@ const RemoteVideoTile: React.FC<{
 
   const showVideo =
     hasVideoTrack &&
-    participant.isCameraOff !==
-      true;
+    (participant.isCameraOff !== true || participant.isScreenSharing === true || forceShowVideo);
 
   // ==========================================================
   // UI

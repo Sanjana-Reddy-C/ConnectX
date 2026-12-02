@@ -39,3 +39,7 @@ file1.txt
 # server/.claude/
 # server/.windsurf/
 # server/skills-lock.json
+node_modules/
+.env
+data-store.json
+dist/

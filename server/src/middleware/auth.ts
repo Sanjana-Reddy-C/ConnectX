@@ -1,7 +1,16 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
+import { randomBytes } from 'node:crypto';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'connectx-enterprise-secure-jwt-key-2026';
+// Never expose a desktop-control permission flow behind a published JWT signing key.
+const configuredSecret = process.env.JWT_SECRET?.trim();
+if (process.env.NODE_ENV === 'production' &&
+    (!configuredSecret || configuredSecret.length < 32 || /^(change-me|REPLACE_)/i.test(configuredSecret))) {
+  throw new Error('Set JWT_SECRET to a private random string of at least 32 characters before deploying.');
+}
+const JWT_SECRET = configuredSecret && configuredSecret.length >= 32 && !/^(change-me|REPLACE_)/i.test(configuredSecret)
+  ? configuredSecret
+  : randomBytes(32).toString('hex');
 
 export interface AuthRequest extends Request {
   user?: {

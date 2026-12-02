@@ -73,7 +73,7 @@ export const SocketProvider: React.FC<{
   children,
   onCallAcceptedExternal,
 }) => {
-  const { user } = useAuth();
+  const { user, token } = useAuth();
 
   const [socket, setSocket] =
     useState<Socket | null>(null);
@@ -131,6 +131,7 @@ export const SocketProvider: React.FC<{
         transports: ['websocket', 'polling'],
         reconnectionAttempts: 10,
         reconnectionDelay: 1000,
+        auth: { token },
       }
     );
 
@@ -374,6 +375,7 @@ export const SocketProvider: React.FC<{
     user?.id,
     user?.name,
     user?.avatarUrl,
+    token,
   ]);
 
   // ============================================================

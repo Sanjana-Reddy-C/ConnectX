@@ -1,1 +1,5 @@
 @import "tailwindcss";
+/* Keep the entire shared monitor visible while mapping remote-control coordinates. */
+.remote-control-screen video {
+  object-fit: contain !important;
+}
