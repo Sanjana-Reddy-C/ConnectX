@@ -22,7 +22,8 @@
     "directories": {
       "output": "dist"
     },
-    "npmRebuild": false
+    "npmRebuild": false,
+    "asar": false
   },
   "author": "ConnectX"
 }
