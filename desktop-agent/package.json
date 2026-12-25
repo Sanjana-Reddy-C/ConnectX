@@ -5,13 +5,24 @@
   "description": "Consent-based desktop control helper for ConnectX",
   "main": "main.cjs",
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "dist": "electron-builder --win portable"
   },
   "dependencies": {
     "@jitsi/robotjs": "^0.6.24",
     "socket.io-client": "^4.8.3"
   },
   "devDependencies": {
-    "electron": "^45.4.1"
-  }
+    "electron": "^45.4.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.connectx.desktophelper",
+    "productName": "ConnectX Desktop Helper",
+    "directories": {
+      "output": "dist"
+    },
+    "npmRebuild": false
+  },
+  "author": "ConnectX"
 }
