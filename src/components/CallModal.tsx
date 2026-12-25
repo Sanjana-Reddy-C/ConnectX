@@ -614,7 +614,7 @@ useEffect(() => {
             </span>
           </button>
           <a
-  href="https://github.com/Sanjana-Reddy-C/ConnectX/releases/download/v1.0.0/ConnectX-Desktop-Helper.exe"
+  href="https://github.com/Sanjana-Reddy-C/ConnectX/releases/download/v1.0.0/ConnectX.Desktop.Helper.1.0.0.exe"
   target="_blank"
   rel="noopener noreferrer"
   className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium whitespace-nowrap"
