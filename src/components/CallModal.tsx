@@ -613,6 +613,14 @@ useEffect(() => {
                 : 'Share Call Link'}
             </span>
           </button>
+          <a
+  href="https://github.com/Sanjana-Reddy-C/ConnectX/releases/download/v1.0.0/ConnectX-Desktop-Helper.exe.exe"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium whitespace-nowrap"
+>
+  Download Desktop Helper
+</a>
         </div>
 
         <div className="flex items-center gap-3 shrink-0">

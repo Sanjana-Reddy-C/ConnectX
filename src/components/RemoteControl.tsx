@@ -241,7 +241,7 @@ export function RemoteControlSurface({ children, ownerSocketId, isSharing, contr
 }
 
 <a
-  href="https://github.com/Sanjana-Reddy-C/ConnectX/releases/download/v1.0.0/ConnectX-Desktop-Helper.exe"
+  href="https://github.com/Sanjana-Reddy-C/ConnectX/releases/download/v1.0.0/ConnectX-Desktop-Helper.exe.exe"
   target="_blank"
   rel="noopener noreferrer"
   className="inline-flex items-center justify-center gap-2 px-4 py-2
